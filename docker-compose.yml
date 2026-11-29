@@ -1,0 +1,71 @@
+# Local / production Compose for GBN Radio
+#
+# Day-to-day local (recommended):
+#   docker compose up -d mongo icecast
+#   npm run seed
+#   npm run dev
+#
+# Full stack (builds Next app + Nginx):
+#   docker compose --profile full up -d --build
+
+services:
+  mongo:
+    image: mongo:7
+    platform: linux/arm64
+    restart: unless-stopped
+    ports:
+      # Host 27018 avoids clash with other local Mongo containers on 27017
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.runCommand({ ping: 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  icecast:
+    # Upstream image is amd64-only; run under emulation on Apple Silicon
+    image: moul/icecast
+    platform: linux/amd64
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./streaming/icecast.xml:/etc/icecast2/icecast.xml:ro
+
+  app:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/gbn-radio
+      AUTH_SECRET: ${AUTH_SECRET:-change-me-in-production-use-long-secret}
+      AUTH_URL: ${AUTH_URL:-http://localhost}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost}
+      NEXT_PUBLIC_STREAM_URL: ${NEXT_PUBLIC_STREAM_URL:-http://localhost:8000/stream}
+      STREAM_STATUS_URL: ${STREAM_STATUS_URL:-http://icecast:8000/status-json.xsl}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@gbnradio.com}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMeNow!123}
+    ports:
+      - "3000:3000"
+
+  nginx:
+    profiles: ["full"]
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+      - icecast
+    ports:
+      - "80:80"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  mongo_data:

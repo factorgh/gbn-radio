@@ -1,0 +1,95 @@
+{
+  "brand": {
+    "name": "GBN Radio",
+    "fullName": "Grace Broadcasting Network",
+    "tagline": "The Voice That Connects the World."
+  },
+  "nav": {
+    "home": "Home",
+    "programmes": "Programmes",
+    "presenters": "Presenters",
+    "news": "News",
+    "contact": "Contact",
+    "request": "Request a Song",
+    "listenLive": "Listen Live",
+    "admin": "Admin"
+  },
+  "home": {
+    "liveNow": "LIVE NOW",
+    "onAir": "On Air",
+    "nowPlaying": "Now Playing",
+    "recentlyPlayed": "Recently Played",
+    "upcoming": "Upcoming Programmes",
+    "featuredPresenters": "Featured Presenters",
+    "latestNews": "Latest News",
+    "fromGhana": "Broadcasting from Ghana to the World",
+    "pillars": {
+      "gospel": "Gospel Music",
+      "sermons": "Sermons & Teachings",
+      "interviews": "Interviews & Discussions",
+      "news": "News Updates",
+      "entertainment": "Entertainment & Lifestyle"
+    }
+  },
+  "player": {
+    "play": "Play",
+    "pause": "Pause",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "live": "Live",
+    "connecting": "Connecting…",
+    "reconnecting": "Reconnecting…",
+    "offline": "Stream offline",
+    "error": "Unable to play stream"
+  },
+  "programmes": {
+    "title": "Programmes",
+    "subtitle": "Browse shows, schedules, and hosts.",
+    "schedule": "Schedule",
+    "category": "Category",
+    "hosts": "Hosts",
+    "airing": "On air now",
+    "upcoming": "Upcoming",
+    "empty": "No programmes available yet."
+  },
+  "presenters": {
+    "title": "Presenters",
+    "subtitle": "Meet the voices of GBN Radio.",
+    "empty": "No presenters listed yet."
+  },
+  "news": {
+    "title": "News & Articles",
+    "subtitle": "Announcements, interviews, and community updates.",
+    "featured": "Featured",
+    "search": "Search articles",
+    "empty": "No articles published yet.",
+    "readMore": "Read more"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Reach the GBN Radio team.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "whatsapp": "Chat on WhatsApp",
+    "success": "Message sent. Thank you!",
+    "error": "Something went wrong. Please try again."
+  },
+  "engage": {
+    "title": "Listener Hub",
+    "songRequest": "Song request",
+    "dedication": "Dedication",
+    "message": "Message",
+    "suggestion": "Programme suggestion",
+    "submit": "Submit",
+    "success": "Submitted for review. Thank you!",
+    "songTitle": "Song title",
+    "artist": "Artist",
+    "dedicationTo": "Dedication to"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "from": "Broadcasting from Ghana to the World."
+  }
+}

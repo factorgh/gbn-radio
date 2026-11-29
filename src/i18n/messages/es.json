@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "programmes": "Programas",
+    "presenters": "Presentadores",
+    "news": "Noticias",
+    "contact": "Contacto",
+    "request": "Pedir una canción",
+    "listenLive": "Escuchar en vivo",
+    "admin": "Admin"
+  },
+  "home": {
+    "liveNow": "EN VIVO",
+    "onAir": "Al aire",
+    "nowPlaying": "Sonando ahora",
+    "recentlyPlayed": "Recién escuchado",
+    "upcoming": "Próximos programas",
+    "featuredPresenters": "Presentadores destacados",
+    "latestNews": "Últimas noticias",
+    "fromGhana": "Transmitiendo desde Ghana al mundo",
+    "pillars": {
+      "gospel": "Música gospel",
+      "sermons": "Sermones y enseñanzas",
+      "interviews": "Entrevistas y debates",
+      "news": "Noticias",
+      "entertainment": "Entretenimiento y estilo de vida"
+    }
+  },
+  "player": {
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "mute": "Silenciar",
+    "unmute": "Activar sonido",
+    "live": "En vivo",
+    "connecting": "Conectando…",
+    "reconnecting": "Reconectando…",
+    "offline": "Transmisión fuera de línea",
+    "error": "No se puede reproducir"
+  },
+  "programmes": {
+    "title": "Programas",
+    "subtitle": "Explora shows, horarios y anfitriones.",
+    "schedule": "Horario",
+    "category": "Categoría",
+    "hosts": "Anfitriones",
+    "airing": "Al aire ahora",
+    "upcoming": "Próximos",
+    "empty": "Aún no hay programas."
+  },
+  "presenters": {
+    "title": "Presentadores",
+    "subtitle": "Conoce las voces de GBN Radio.",
+    "empty": "Aún no hay presentadores."
+  },
+  "news": {
+    "title": "Noticias",
+    "subtitle": "Anuncios, entrevistas y actualizaciones.",
+    "featured": "Destacado",
+    "search": "Buscar",
+    "empty": "Aún no hay artículos.",
+    "readMore": "Leer más"
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "Comunícate con el equipo de GBN Radio.",
+    "name": "Nombre",
+    "email": "Correo",
+    "message": "Mensaje",
+    "send": "Enviar",
+    "whatsapp": "Chatear por WhatsApp",
+    "success": "Mensaje enviado. ¡Gracias!",
+    "error": "Algo salió mal."
+  },
+  "engage": {
+    "title": "Centro de oyentes",
+    "songRequest": "Pedido de canción",
+    "dedication": "Dedicatoria",
+    "message": "Mensaje",
+    "suggestion": "Sugerencia de programa",
+    "submit": "Enviar",
+    "success": "Enviado para revisión. ¡Gracias!",
+    "songTitle": "Canción",
+    "artist": "Artista",
+    "dedicationTo": "Dedicado a"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "from": "Transmitiendo desde Ghana al mundo."
+  },
+  "brand": {
+    "name": "GBN Radio",
+    "fullName": "Grace Broadcasting Network",
+    "tagline": "The Voice That Connects the World."
+  }
+}

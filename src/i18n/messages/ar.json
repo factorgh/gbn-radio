@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "programmes": "البرامج",
+    "presenters": "المذيعون",
+    "news": "الأخبار",
+    "contact": "اتصل بنا",
+    "request": "اطلب أغنية",
+    "listenLive": "استمع مباشرة",
+    "admin": "الإدارة"
+  },
+  "home": {
+    "liveNow": "مباشر الآن",
+    "onAir": "على الهواء",
+    "nowPlaying": "يُبث الآن",
+    "recentlyPlayed": "تم تشغيله مؤخراً",
+    "upcoming": "البرامج القادمة",
+    "featuredPresenters": "مذيعون مميزون",
+    "latestNews": "أحدث الأخبار",
+    "fromGhana": "نبث من غانا إلى العالم",
+    "pillars": {
+      "gospel": "موسيقى إنجيلية",
+      "sermons": "عظات وتعاليم",
+      "interviews": "مقابلات ونقاشات",
+      "news": "تحديثات إخبارية",
+      "entertainment": "ترفيه ونمط حياة"
+    }
+  },
+  "player": {
+    "play": "تشغيل",
+    "pause": "إيقاف",
+    "mute": "كتم",
+    "unmute": "صوت",
+    "live": "مباشر",
+    "connecting": "جارٍ الاتصال…",
+    "reconnecting": "إعادة الاتصال…",
+    "offline": "البث غير متصل",
+    "error": "تعذر تشغيل البث"
+  },
+  "programmes": {
+    "title": "البرامج",
+    "subtitle": "تصفح العروض والجداول والمضيفين.",
+    "schedule": "الجدول",
+    "category": "الفئة",
+    "hosts": "المضيفون",
+    "airing": "يُبث الآن",
+    "upcoming": "قريباً",
+    "empty": "لا توجد برامج بعد."
+  },
+  "presenters": {
+    "title": "المذيعون",
+    "subtitle": "تعرف على أصوات راديو GBN.",
+    "empty": "لا يوجد مذيعون بعد."
+  },
+  "news": {
+    "title": "الأخبار والمقالات",
+    "subtitle": "إعلانات ومقابلات وتحديثات مجتمعية.",
+    "featured": "مميز",
+    "search": "بحث",
+    "empty": "لا مقالات منشورة بعد.",
+    "readMore": "اقرأ المزيد"
+  },
+  "contact": {
+    "title": "اتصل بنا",
+    "subtitle": "تواصل مع فريق راديو GBN.",
+    "name": "الاسم",
+    "email": "البريد",
+    "message": "الرسالة",
+    "send": "إرسال",
+    "whatsapp": "محادثة واتساب",
+    "success": "تم إرسال الرسالة. شكراً!",
+    "error": "حدث خطأ."
+  },
+  "engage": {
+    "title": "مركز المستمعين",
+    "songRequest": "طلب أغنية",
+    "dedication": "إهداء",
+    "message": "رسالة",
+    "suggestion": "اقتراح برنامج",
+    "submit": "إرسال",
+    "success": "تم الإرسال للمراجعة. شكراً!",
+    "songTitle": "عنوان الأغنية",
+    "artist": "الفنان",
+    "dedicationTo": "إهداء إلى"
+  },
+  "footer": {
+    "rights": "جميع الحقوق محفوظة.",
+    "from": "نبث من غانا إلى العالم."
+  },
+  "brand": {
+    "name": "GBN Radio",
+    "fullName": "Grace Broadcasting Network",
+    "tagline": "The Voice That Connects the World."
+  }
+}

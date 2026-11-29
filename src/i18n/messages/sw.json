@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "home": "Nyumbani",
+    "programmes": "Vipindi",
+    "presenters": "Watangazaji",
+    "news": "Habari",
+    "contact": "Wasiliana",
+    "request": "Omba wimbo",
+    "listenLive": "Sikiliza Moja kwa Moja",
+    "admin": "Admin"
+  },
+  "home": {
+    "liveNow": "MOJA KWA MOJA",
+    "onAir": "Hewani",
+    "nowPlaying": "Inacheza Sasa",
+    "recentlyPlayed": "Iliyochezwa Hivi Karibuni",
+    "upcoming": "Vipindi Vinavyokuja",
+    "featuredPresenters": "Watangazaji Maarufu",
+    "latestNews": "Habari za Hivi Karibuni",
+    "fromGhana": "Tunatangaza kutoka Ghana kwenda duniani",
+    "pillars": {
+      "gospel": "Muziki wa Injili",
+      "sermons": "Mahubiri na Mafundisho",
+      "interviews": "Mahojiano na Majadiliano",
+      "news": "Habari",
+      "entertainment": "Burudani na Maisha"
+    }
+  },
+  "player": {
+    "play": "Cheza",
+    "pause": "Simamisha",
+    "mute": "Zima sauti",
+    "unmute": "Washa sauti",
+    "live": "Moja kwa moja",
+    "connecting": "Inaunganisha…",
+    "reconnecting": "Inaunganisha tena…",
+    "offline": "Mtiririko haupo",
+    "error": "Imeshindwa kucheza"
+  },
+  "programmes": {
+    "title": "Vipindi",
+    "subtitle": "Vinjari vipindi, ratiba na watangazaji.",
+    "schedule": "Ratiba",
+    "category": "Kategoria",
+    "hosts": "Watangazaji",
+    "airing": "Hewani sasa",
+    "upcoming": "Vinavyokuja",
+    "empty": "Hakuna vipindi bado."
+  },
+  "presenters": {
+    "title": "Watangazaji",
+    "subtitle": "Kutana na sauti za GBN Radio.",
+    "empty": "Hakuna watangazaji bado."
+  },
+  "news": {
+    "title": "Habari na Makala",
+    "subtitle": "Matangazo, mahojiano na masasisho.",
+    "featured": "Maalum",
+    "search": "Tafuta",
+    "empty": "Hakuna makala bado.",
+    "readMore": "Soma zaidi"
+  },
+  "contact": {
+    "title": "Wasiliana",
+    "subtitle": "Wasiliana na timu ya GBN Radio.",
+    "name": "Jina",
+    "email": "Barua pepe",
+    "message": "Ujumbe",
+    "send": "Tuma",
+    "whatsapp": "Ongea WhatsApp",
+    "success": "Ujumbe umetumwa. Asante!",
+    "error": "Hitilafu imetokea."
+  },
+  "engage": {
+    "title": "Kituo cha Wasikilizaji",
+    "songRequest": "Ombi la wimbo",
+    "dedication": "Wakfu",
+    "message": "Ujumbe",
+    "suggestion": "Pendekezo la kipindi",
+    "submit": "Tuma",
+    "success": "Imewasilishwa kwa ukaguzi. Asante!",
+    "songTitle": "Jina la wimbo",
+    "artist": "Msanii",
+    "dedicationTo": "Wakfu kwa"
+  },
+  "footer": {
+    "rights": "Haki zote zimehifadhiwa.",
+    "from": "Tunatangaza kutoka Ghana kwenda duniani."
+  },
+  "brand": {
+    "name": "GBN Radio",
+    "fullName": "Grace Broadcasting Network",
+    "tagline": "The Voice That Connects the World."
+  }
+}

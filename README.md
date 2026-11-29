@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GBN Radio — Grace Broadcasting Network
 
-## Getting Started
+Modern online radio streaming platform for **GBN Radio** (*The Voice That Connects the World.*).
 
-First, run the development server:
+Stack: **Next.js + TypeScript + MongoDB + Cloudflare R2 + Icecast**.
+
+## Features
+
+- Public website with persistent live player (MP3/AAC HTTP streams)
+- Programmes, schedules (Africa/Accra), presenters, news
+- Listener engagement (song requests, dedications, messages, suggestions) with admin moderation
+- Admin dashboard with RBAC (Super Admin, Admin, Editor, Presenter, Content Manager)
+- Stream configuration via admin (public URLs only — never source passwords in the browser)
+- i18n: English, French, Spanish, Portuguese, Arabic, Swahili
+- Docker Compose: app, MongoDB, Icecast, Nginx
+
+## Quick start (local)
 
 ```bash
+cp .env.example .env.local
+npm install
+# Optional: start MongoDB + Icecast
+docker compose up -d mongo icecast
+npm run seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mongo is published on **host port `27018`** (avoids clashing with other local Mongo instances on `27017`). App containers still talk to `mongo:27017` on the Docker network.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open:
 
-## Learn More
+- Site: [http://localhost:3000](http://localhost:3000)
+- Admin: [http://localhost:3000/admin/login](http://localhost:3000/admin/login)
 
-To learn more about Next.js, take a look at the following resources:
+Default seed admin (change immediately):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Email: `admin@gbnradio.com`
+- Password: `ChangeMeNow!123`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The public site works with demo content even if MongoDB is offline. Admin writes and seeding require MongoDB.
 
-## Deploy on Vercel
+## Logo samples
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Five brand logo options are in `public/branding/logos/`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. `gbn-logo-01-headphones.jpg` — **current default**
+2. `gbn-logo-02-wordmark.jpg`
+3. `gbn-logo-03-globe-seal.jpg`
+4. `gbn-logo-04-monogram.jpg`
+5. `gbn-logo-05-tower-seal.jpg`
+
+Pick one and set `logoUrl` in Admin → Stream, or update Station Settings after seeding.
+
+## Streaming (Icecast)
+
+Audio is served by Icecast, not the Next.js API.
+
+1. Start Icecast: `docker compose up -d icecast`
+2. Public listener URL: `http://localhost:8000/stream`
+3. Source password is in `streaming/icecast.xml` (`gbn_source_change_me`) — **never expose to the frontend**
+
+### Broadcast from a computer
+
+Use **BUTT**, **Mixxx**, or **OBS** (with an Icecast/SHOUTcast output):
+
+| Setting | Value |
+|--------|--------|
+| Server | `localhost` (or your VPS host) |
+| Port | `8000` |
+| Mount | `/stream` |
+| Password | Icecast source password |
+| Format | MP3 128kbps (or AAC if configured) |
+
+Documented also in [docs/BROADCASTING.md](docs/BROADCASTING.md).
+
+## Production deploy
+
+```bash
+export AUTH_SECRET="$(openssl rand -base64 32)"
+docker compose up -d --build
+docker compose exec app node scripts/seed.mjs   # if image includes scripts
+```
+
+Put TLS in front of Nginx (Let’s Encrypt / Cloudflare). Point `NEXT_PUBLIC_STREAM_URL` at your public stream endpoint (or CDN in front of Icecast).
+
+### R2 uploads
+
+Set `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL`. Without R2, admin uploads fall back to `public/uploads/` in development.
+
+## Architecture
+
+```text
+Browser UI ──► Next.js (content, auth, admin APIs)
+                 ├── MongoDB
+                 └── R2 (images)
+
+Browser audio ──► Icecast / CDN  (/stream)
+Presenter ──► BUTT/Mixxx/OBS ──► Icecast source mount
+```
+
+## Scripts
+
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Local development |
+| `npm run build` | Production build |
+| `npm run seed` | Seed admin + demo content |
+| `docker compose up` | Full stack |
+
+## Security notes
+
+- JWT sessions via Auth.js
+- Role-based permissions on admin APIs
+- Rate-limited public engagement endpoint
+- Icecast source credentials stay server-side only
+- Validate and size-limit uploads

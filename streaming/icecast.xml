@@ -1,0 +1,55 @@
+<icecast>
+  <location>Accra, Ghana</location>
+  <admin>admin@gbnradio.com</admin>
+  <limits>
+    <clients>5000</clients>
+    <sources>4</sources>
+    <queue-size>524288</queue-size>
+    <source-timeout>10</source-timeout>
+  </limits>
+  <authentication>
+    <source-password>gbn_source_change_me</source-password>
+    <relay-password>gbn_relay_change_me</relay-password>
+    <admin-user>admin</admin-user>
+    <admin-password>gbn_admin_change_me</admin-password>
+  </authentication>
+  <hostname>localhost</hostname>
+  <listen-socket>
+    <port>8000</port>
+  </listen-socket>
+
+  <!-- Public listener mount used by the website player -->
+  <mount>
+    <mount-name>/stream</mount-name>
+    <password>gbn_source_change_me</password>
+    <max-listeners>5000</max-listeners>
+    <public>1</public>
+    <stream-name>GBN Radio</stream-name>
+    <stream-description>The Voice That Connects the World.</stream-description>
+    <stream-url>http://localhost:3000</stream-url>
+    <genre>Gospel</genre>
+    <bitrate>128</bitrate>
+    <type>application/mp3</type>
+    <!-- Allow browser players on localhost:3000 -->
+    <http-headers>
+      <header name="Access-Control-Allow-Origin" value="*" />
+      <header name="Access-Control-Allow-Headers" value="Origin, Accept, Range, Icy-MetaData" />
+      <header name="Access-Control-Expose-Headers" value="Icy-MetaInt, Icy-Br, Icy-Name, Icy-Genre, Icy-Url, Content-Type" />
+    </http-headers>
+  </mount>
+
+  <fileserve>1</fileserve>
+  <paths>
+    <basedir>/usr/share/icecast2</basedir>
+    <webroot>/usr/share/icecast2/web</webroot>
+    <adminroot>/usr/share/icecast2/admin</adminroot>
+    <logdir>/var/log/icecast2</logdir>
+    <!-- Do NOT alias "/" — Mixxx/listeners need real mounts -->
+    <alias source="/status" destination="/status.xsl"/>
+  </paths>
+  <logging>
+    <accesslog>access.log</accesslog>
+    <errorlog>error.log</errorlog>
+    <loglevel>3</loglevel>
+  </logging>
+</icecast>
