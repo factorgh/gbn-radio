@@ -105,7 +105,8 @@
     "subtitle": "Escucha programas archivados.",
     "empty": "Aún no hay grabaciones.",
     "duration": "Duración",
-    "recorded": "Grabado"
+    "recorded": "Grabado",
+    "download": "Descargar"
   },
   "offline": {
     "title": "Sin conexión",

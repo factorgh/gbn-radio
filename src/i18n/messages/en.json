@@ -78,7 +78,8 @@
     "subtitle": "Listen back to archived live shows.",
     "empty": "No recordings available yet.",
     "duration": "Duration",
-    "recorded": "Recorded"
+    "recorded": "Recorded",
+    "download": "Download"
   },
   "contact": {
     "title": "Contact",

@@ -21,6 +21,40 @@ export async function getStationSettings() {
   return settings || fallbackStation;
 }
 
+function isHttpsUrl(url: string) {
+  return /^https:\/\//i.test(url);
+}
+
+/** Prefer public HTTPS mounts for the browser; Icecast listenurl is often bare HTTP:8000. */
+function publicStreamCandidates(opts: {
+  configuredPrimary: string;
+  configuredBackups: string[];
+  listenurl: string;
+  appUrl: string;
+}) {
+  const sameOriginHttps = (() => {
+    try {
+      const base = opts.appUrl || "";
+      if (!base.startsWith("https://")) return "";
+      return new URL("/stream", base).toString();
+    } catch {
+      return "";
+    }
+  })();
+
+  const ranked = [
+    opts.configuredPrimary,
+    ...opts.configuredBackups,
+    sameOriginHttps,
+    opts.listenurl,
+  ].filter(Boolean);
+
+  // Stable unique list; HTTPS first so mixed-content HTTP:8000 is never preferred
+  const unique = Array.from(new Set(ranked));
+  unique.sort((a, b) => Number(isHttpsUrl(b)) - Number(isHttpsUrl(a)));
+  return unique;
+}
+
 export async function getPublicStreamConfig() {
   const settings = await getStationSettings();
   const configuredPrimary =
@@ -36,15 +70,15 @@ export async function getPublicStreamConfig() {
     settings.stream?.statusUrl || process.env.STREAM_STATUS_URL || "";
   const health = await fetchStreamHealth(statusUrl);
 
-  const liveUrl = health.listenurl || "";
-  const primaryUrl = liveUrl || configuredPrimary;
-  const backupUrls = Array.from(
-    new Set(
-      [configuredPrimary, ...configuredBackups, liveUrl].filter(
-        (url) => url && url !== primaryUrl,
-      ),
-    ),
-  );
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "";
+  const candidates = publicStreamCandidates({
+    configuredPrimary,
+    configuredBackups,
+    listenurl: health.listenurl || "",
+    appUrl,
+  });
+  const primaryUrl = candidates[0] || "";
+  const backupUrls = candidates.slice(1);
 
   return {
     stationName: settings.stationName,

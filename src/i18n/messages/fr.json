@@ -105,7 +105,8 @@
     "subtitle": "Réécoutez les émissions archivées.",
     "empty": "Aucun enregistrement pour le moment.",
     "duration": "Durée",
-    "recorded": "Enregistré"
+    "recorded": "Enregistré",
+    "download": "Télécharger"
   },
   "offline": {
     "title": "Hors ligne",

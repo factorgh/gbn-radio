@@ -105,7 +105,8 @@
     "subtitle": "استمع إلى البرامج المؤرشفة.",
     "empty": "لا تسجيلات بعد.",
     "duration": "المدة",
-    "recorded": "مسجّل"
+    "recorded": "مسجّل",
+    "download": "تنزيل"
   },
   "offline": {
     "title": "غير متصل",

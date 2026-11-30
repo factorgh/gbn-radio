@@ -35,6 +35,19 @@ interface ProviderProps {
   enabled?: boolean;
 }
 
+function bustUrl(url: string) {
+  if (url.endsWith("/")) return `${url}?_=${Date.now()}`;
+  return `${url}${url.includes("?") ? "&" : "?"}_=${Date.now()}`;
+}
+
+/** Drop insecure http:// streams when the page itself is https (mixed content). */
+function usableUrls(urls: string[]) {
+  if (typeof window === "undefined") return urls;
+  if (window.location.protocol !== "https:") return urls;
+  const httpsOnly = urls.filter((u) => !/^http:\/\//i.test(u));
+  return httpsOnly.length > 0 ? httpsOnly : urls;
+}
+
 export function PlayerProvider({
   children,
   primaryUrl,
@@ -43,16 +56,63 @@ export function PlayerProvider({
 }: ProviderProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const urlIndexRef = useRef(0);
+  const attemptsRef = useRef(0);
   const reconnectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const loadingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [status, setStatus] = useState<PlayerStatus>("idle");
   const [volume, setVolumeState] = useState(0.85);
   const [muted, setMuted] = useState(false);
 
   const urls = useMemo(
-    () => [primaryUrl, ...backupUrls].filter(Boolean),
+    () => usableUrls([primaryUrl, ...backupUrls].filter(Boolean)),
     [primaryUrl, backupUrls],
   );
   const streamUrl = urls[0] || "";
+
+  const clearTimers = () => {
+    if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
+    if (loadingTimer.current) clearTimeout(loadingTimer.current);
+    reconnectTimer.current = null;
+    loadingTimer.current = null;
+  };
+
+  const tryUrl = useCallback(
+    (index: number) => {
+      const audio = audioRef.current;
+      if (!audio || !urls.length) {
+        setStatus("offline");
+        return;
+      }
+      if (attemptsRef.current >= urls.length * 2) {
+        clearTimers();
+        setStatus("error");
+        return;
+      }
+      attemptsRef.current += 1;
+      const url = urls[((index % urls.length) + urls.length) % urls.length];
+      urlIndexRef.current = ((index % urls.length) + urls.length) % urls.length;
+      setStatus("loading");
+      if (loadingTimer.current) clearTimeout(loadingTimer.current);
+      // If a mount hangs (mixed content / dead proxy), rotate after a few seconds
+      loadingTimer.current = setTimeout(() => {
+        if (!audioRef.current) return;
+        urlIndexRef.current = (urlIndexRef.current + 1) % urls.length;
+        tryUrl(urlIndexRef.current);
+      }, 5000);
+
+      audio.src = bustUrl(url);
+      audio.load();
+      audio.play().catch(() => {
+        // Immediate failover — don't wait only for the error event
+        if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
+        reconnectTimer.current = setTimeout(() => {
+          urlIndexRef.current = (urlIndexRef.current + 1) % urls.length;
+          tryUrl(urlIndexRef.current);
+        }, 400);
+      });
+    },
+    [urls],
+  );
 
   useEffect(() => {
     const audio = new Audio();
@@ -61,31 +121,24 @@ export function PlayerProvider({
     // for simple <audio> streaming without canvas/WebAudio access.
     audioRef.current = audio;
 
-    const onPlaying = () => setStatus("playing");
+    const onPlaying = () => {
+      clearTimers();
+      setStatus("playing");
+    };
     const onWaiting = () => setStatus("loading");
     const onPause = () => {
       if (!audio.ended) setStatus("paused");
     };
     const onError = () => {
-      setStatus("error");
-      // Try next backup / reconnect
       if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
       reconnectTimer.current = setTimeout(() => {
-        if (!audioRef.current) return;
-        urlIndexRef.current = (urlIndexRef.current + 1) % Math.max(urls.length, 1);
-        const next = urls[urlIndexRef.current];
-        if (!next) {
+        if (!audioRef.current || !urls.length) {
           setStatus("offline");
           return;
         }
-        setStatus("loading");
-        // Avoid cache-bust query on root mounts like http://host:8000/
-        const bust =
-          next.endsWith("/") ? `${next}?_=${Date.now()}` : `${next}${next.includes("?") ? "&" : "?"}_=${Date.now()}`;
-        audioRef.current.src = bust;
-        audioRef.current.load();
-        audioRef.current.play().catch(() => setStatus("error"));
-      }, 800);
+        urlIndexRef.current = (urlIndexRef.current + 1) % urls.length;
+        tryUrl(urlIndexRef.current);
+      }, 600);
     };
 
     audio.addEventListener("playing", onPlaying);
@@ -94,7 +147,7 @@ export function PlayerProvider({
     audio.addEventListener("error", onError);
 
     return () => {
-      if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
+      clearTimers();
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
@@ -104,7 +157,7 @@ export function PlayerProvider({
       audio.removeEventListener("error", onError);
       audioRef.current = null;
     };
-  }, [urls]);
+  }, [urls, tryUrl]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -117,26 +170,18 @@ export function PlayerProvider({
       setStatus("offline");
       return;
     }
-    const audio = audioRef.current;
-    const url = urls[urlIndexRef.current] || urls[0];
-    setStatus("loading");
-    // Cache-bust for live streams so resume fetches fresh data
-    audio.src = `${url}${url.includes("?") ? "&" : "?"}_=${Date.now()}`;
-    audio.load();
-    audio
-      .play()
-      .then(() => setStatus("playing"))
-      .catch(() => setStatus("error"));
+    attemptsRef.current = 0;
+    tryUrl(urlIndexRef.current);
 
-    // Track listening session (best-effort)
     fetch("/api/analytics/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "start" }),
     }).catch(() => undefined);
-  }, [enabled, urls]);
+  }, [enabled, urls, tryUrl]);
 
   const pause = useCallback(() => {
+    clearTimers();
     audioRef.current?.pause();
     setStatus("paused");
   }, []);
