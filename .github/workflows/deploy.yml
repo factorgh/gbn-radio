@@ -27,6 +27,10 @@ jobs:
           script_stop: true
           command_timeout: 25m
           script: |
-            set -e
+            set -euo pipefail
             cd /var/www/gbn-radio
+            # Pull workflow/scripts first so deploy.sh exists on brand-new setups
+            git fetch origin main
+            git reset --hard origin/main
             bash deploy/deploy.sh
+
