@@ -145,13 +145,21 @@ export function RecordingsPanel() {
                   <p className="text-xs text-danger">{item.error}</p>
                 ) : null}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {item.status === "ready" ? (
+                  <a
+                    href={`/api/recordings/${item._id}/download`}
+                    className="inline-flex min-h-10 flex-1 items-center justify-center rounded-xl border border-gold/40 bg-gold/10 px-3 py-2 text-xs font-semibold text-gold sm:flex-none sm:rounded-full"
+                  >
+                    Download
+                  </a>
+                ) : null}
                 {item.publicUrl && item.status === "ready" ? (
                   <a
                     href={item.publicUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-gold"
+                    className="inline-flex min-h-10 items-center justify-center rounded-xl border border-border px-3 py-2 text-xs text-muted sm:rounded-full"
                   >
                     Open
                   </a>
@@ -160,7 +168,7 @@ export function RecordingsPanel() {
                   <button
                     type="button"
                     onClick={() => remove(item._id)}
-                    className="text-xs text-danger"
+                    className="inline-flex min-h-10 items-center justify-center rounded-xl px-3 py-2 text-xs text-danger sm:rounded-full"
                   >
                     Delete
                   </button>

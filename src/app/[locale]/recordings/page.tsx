@@ -1,7 +1,11 @@
 import { Download } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { getReadyRecordings } from "@/lib/recordings";
+import {
+  getReadyRecordings,
+  recordingDownloadPath,
+  recordingPlaybackUrl,
+} from "@/lib/recordings";
 
 function formatDuration(sec = 0) {
   const m = Math.floor(sec / 60);
@@ -34,13 +38,18 @@ export default async function RecordingsPage({
         <div className="space-y-4">
           {recordings.map((rec) => {
             const id = String(rec._id);
+            const playUrl = recordingPlaybackUrl(rec);
+            const downloadHref = recordingDownloadPath(id);
+
             return (
               <article
                 key={id}
                 className="rounded-2xl border border-border bg-surface p-4 sm:p-5"
               >
-                <div className="mb-3">
-                  <h2 className="text-lg font-semibold">{rec.title}</h2>
+                <div className="mb-4">
+                  <h2 className="text-lg font-semibold leading-snug">
+                    {rec.title}
+                  </h2>
                   <p className="mt-1 text-xs text-muted">
                     {dict.recordings.recorded}
                     {rec.startedAt
@@ -51,24 +60,25 @@ export default async function RecordingsPage({
                       : ""}
                   </p>
                 </div>
-                {rec.publicUrl ? (
-                  <div className="space-y-3">
-                    <audio
-                      controls
-                      preload="none"
-                      className="w-full"
-                      src={rec.publicUrl}
-                    >
-                      <track kind="captions" />
-                    </audio>
-                    <a
-                      href={`/api/recordings/${id}/download`}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm font-semibold text-gold transition hover:bg-gold/20 sm:inline-flex sm:w-auto sm:rounded-full sm:py-2 sm:text-xs"
-                    >
-                      <Download className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-                      {dict.recordings.download}
-                    </a>
-                  </div>
+
+                {/* Download first on mobile so it is never below the fold / under the player */}
+                <a
+                  href={downloadHref}
+                  className="mb-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-gold/50 bg-gold/15 px-4 py-3 text-sm font-semibold text-gold active:bg-gold/25"
+                >
+                  <Download className="h-4 w-4 shrink-0" aria-hidden />
+                  {dict.recordings.download}
+                </a>
+
+                {playUrl ? (
+                  <audio
+                    controls
+                    preload="none"
+                    className="w-full"
+                    src={playUrl}
+                  >
+                    <track kind="captions" />
+                  </audio>
                 ) : null}
               </article>
             );
