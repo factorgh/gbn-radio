@@ -1,0 +1,13 @@
+# Production: Icecast only (Mongo = Atlas, App = PM2/Node on host)
+services:
+  icecast:
+    image: moul/icecast
+    platform: linux/amd64
+    restart: unless-stopped
+    ports:
+      # Public 8000 required for Mixxx/BUTT source connections
+      - "8000:8000"
+    volumes:
+      # Production secrets live on the host, not in git
+      - ${ICECAST_CONFIG_HOST_PATH:-/etc/gbn/icecast.xml}:/etc/icecast2/icecast.xml:ro
+
