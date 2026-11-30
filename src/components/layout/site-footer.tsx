@@ -13,6 +13,7 @@ interface SiteFooterProps {
     programmes: string;
     presenters: string;
     news: string;
+    recordings: string;
     contact: string;
     request: string;
     rights: string;
@@ -54,6 +55,9 @@ export function SiteFooter({
             </Link>
             <Link href={`/${locale}/news`} className="hover:text-gold">
               {labels.news}
+            </Link>
+            <Link href={`/${locale}/recordings`} className="hover:text-gold">
+              {labels.recordings}
             </Link>
             <Link href={`/${locale}/contact`} className="hover:text-gold">
               {labels.contact}

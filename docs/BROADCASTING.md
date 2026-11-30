@@ -70,3 +70,15 @@ Never put source passwords in frontend-facing settings.
 ## 6. Fallback
 
 Configure backup stream URLs in Admin → Stream. The web player rotates on error and reconnects automatically.
+
+## 7. Archiving a live show
+
+Recording runs on the same VPS as Icecast (ffmpeg → Icecast `/stream`):
+
+1. Ensure Mixxx/BUTT is connected and audio is flowing
+2. Open **Admin → Recordings**
+3. Click **Start recording** (optional title)
+4. When the show ends, click **Stop recording**
+5. Ready archives appear on **Past Broadcasts** (`/en/recordings`)
+
+Requires `ffmpeg` on the server and Nginx serving `/recordings/` from `storage/recordings`.

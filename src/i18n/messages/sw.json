@@ -7,7 +7,9 @@
     "contact": "Wasiliana",
     "request": "Omba wimbo",
     "listenLive": "Sikiliza Moja kwa Moja",
-    "admin": "Admin"
+    "admin": "Admin",
+    "recordings": "Rekodi",
+    "install": "Sakinisha"
   },
   "home": {
     "liveNow": "MOJA KWA MOJA",
@@ -24,7 +26,13 @@
       "interviews": "Mahojiano na Majadiliano",
       "news": "Habari",
       "entertainment": "Burudani na Maisha"
-    }
+    },
+    "offline": "HAIPO HEWANI",
+    "pastBroadcasts": "Matangazo yaliyopita",
+    "emptySchedule": "Hakuna vipindi vinavyokuja.",
+    "emptyPresenters": "Watangazaji wataonekana hapa.",
+    "emptyNews": "Hakuna habari bado.",
+    "emptyHistory": "Hakuna nyimbo za hivi karibuni."
   },
   "player": {
     "play": "Cheza",
@@ -91,5 +99,16 @@
     "name": "GBN Radio",
     "fullName": "Grace Broadcasting Network",
     "tagline": "The Voice That Connects the World."
+  },
+  "recordings": {
+    "title": "Matangazo yaliyopita",
+    "subtitle": "Sikiliza vipindi vilivyohifadhiwa.",
+    "empty": "Hakuna rekodi bado.",
+    "duration": "Muda",
+    "recorded": "Imerekodiwa"
+  },
+  "offline": {
+    "title": "Nje ya mtandao",
+    "body": "GBN Radio inahitaji muunganisho kwa matangazo moja kwa moja."
   }
 }

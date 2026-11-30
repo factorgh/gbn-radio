@@ -3,6 +3,7 @@ set -euo pipefail
 
 APP_DIR="${APP_DIR:-/var/www/gbn-radio}"
 BRANCH="${BRANCH:-main}"
+APP_USER="${APP_USER:-$(whoami)}"
 
 cd "$APP_DIR"
 
@@ -28,6 +29,33 @@ if [ ! -f .env.production ]; then
 fi
 ln -sfn .env.production .env
 cp -f .env.production .env.local
+
+echo "==> Ensuring recordings storage"
+mkdir -p "$APP_DIR/storage/recordings"
+chown -R "$APP_USER:$APP_USER" "$APP_DIR/storage" 2>/dev/null || true
+chmod 755 "$APP_DIR/storage" "$APP_DIR/storage/recordings"
+
+# Default RECORDINGS_DIR if not set in env
+if ! grep -q '^RECORDINGS_DIR=' .env.production 2>/dev/null; then
+  echo "RECORDINGS_DIR=$APP_DIR/storage/recordings" >> .env.production
+  ln -sfn .env.production .env
+  cp -f .env.production .env.local
+fi
+
+echo "==> Ensuring ffmpeg is available"
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  if command -v apt-get >/dev/null 2>&1; then
+    sudo apt-get update -qq
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg
+  else
+    echo "WARNING: ffmpeg not found — live recording will not work" >&2
+  fi
+fi
+
+echo "==> Ensuring Nginx /recordings/ location"
+if [ -x "$APP_DIR/deploy/patch-nginx-recordings.sh" ]; then
+  bash "$APP_DIR/deploy/patch-nginx-recordings.sh" || echo "WARNING: nginx recordings patch skipped" >&2
+fi
 
 echo "==> Installing dependencies"
 npm ci

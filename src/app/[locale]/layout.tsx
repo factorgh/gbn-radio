@@ -7,6 +7,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LivePlayer } from "@/components/player/live-player";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -59,6 +61,7 @@ export default async function LocaleLayout({
             programmes: dict.nav.programmes,
             presenters: dict.nav.presenters,
             news: dict.nav.news,
+            recordings: dict.nav.recordings,
             contact: dict.nav.contact,
             request: dict.nav.request,
             rights: dict.footer.rights,

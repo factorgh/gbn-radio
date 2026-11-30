@@ -4,21 +4,21 @@ import { NowPlaying } from "@/models/Analytics";
 import { Programme } from "@/models/Programme";
 import { Presenter } from "@/models/Presenter";
 import { Article } from "@/models/Article";
-import {
-  fallbackStation,
-  demoPresenters,
-  demoProgrammes,
-  demoArticles,
-} from "@/lib/fallbacks";
+import { fallbackStation } from "@/lib/fallbacks";
 
 export async function getStationSettings() {
   const conn = await tryConnectDB();
   if (!conn) return fallbackStation;
   let settings = await StationSettings.findOne({ key: "default" }).lean();
   if (!settings) {
-    settings = (await StationSettings.create({ key: "default" })).toObject();
+    try {
+      await StationSettings.create({ key: "default" });
+    } catch {
+      // Ignore duplicate-key races during static generation.
+    }
+    settings = await StationSettings.findOne({ key: "default" }).lean();
   }
-  return settings;
+  return settings || fallbackStation;
 }
 
 export async function getPublicStreamConfig() {
@@ -36,8 +36,6 @@ export async function getPublicStreamConfig() {
     settings.stream?.statusUrl || process.env.STREAM_STATUS_URL || "";
   const health = await fetchStreamHealth(statusUrl);
 
-  // Prefer the live Icecast listenurl when a source is connected
-  // (Mixxx sometimes connects to "/" instead of "/stream").
   const liveUrl = health.listenurl || "";
   const primaryUrl = liveUrl || configuredPrimary;
   const backupUrls = Array.from(
@@ -147,10 +145,7 @@ export async function getNowPlaying() {
       title: "GBN Radio Live",
       artist: "Grace Broadcasting Network",
       artworkUrl: "",
-      history: [
-        { title: "Amazing Grace", artist: "Traditional", playedAt: new Date() },
-        { title: "Way Maker", artist: "Sinach", playedAt: new Date() },
-      ],
+      history: [],
     };
   }
   let doc = await NowPlaying.findOne({ key: "current" })
@@ -158,28 +153,27 @@ export async function getNowPlaying() {
     .populate("presenterId")
     .lean();
   if (!doc) {
-    doc = (
+    try {
       await NowPlaying.create({
         key: "current",
         title: "GBN Radio Live",
         artist: "Grace Broadcasting Network",
-      })
-    ).toObject();
+        history: [],
+      });
+    } catch {
+      // Concurrent builds may race on the unique key — ignore duplicate errors.
+    }
+    doc = await NowPlaying.findOne({ key: "current" })
+      .populate("programmeId")
+      .populate("presenterId")
+      .lean();
   }
   return doc;
 }
 
 export async function getProgrammes() {
   const conn = await tryConnectDB();
-  if (!conn) return demoProgrammes as unknown as Array<Record<string, unknown> & {
-    title: string;
-    slug: string;
-    description: string;
-    category: string;
-    artworkUrl: string;
-    schedule: Array<{ dayOfWeek: number; startTime: string; endTime: string }>;
-    presenterIds: Array<{ name: string; slug: string; photoUrl?: string }>;
-  }>;
+  if (!conn) return [];
   return Programme.find({ isActive: true })
     .populate("presenterIds")
     .sort({ title: 1 })
@@ -193,7 +187,7 @@ export async function getProgrammeBySlug(slug: string) {
 
 export async function getFeaturedPresenters(limit = 6) {
   const conn = await tryConnectDB();
-  if (!conn) return demoPresenters.slice(0, limit);
+  if (!conn) return [];
   return Presenter.find({ isActive: true, featured: true })
     .sort({ name: 1 })
     .limit(limit)
@@ -202,7 +196,7 @@ export async function getFeaturedPresenters(limit = 6) {
 
 export async function getPresenters() {
   const conn = await tryConnectDB();
-  if (!conn) return demoPresenters;
+  if (!conn) return [];
   return Presenter.find({ isActive: true }).sort({ name: 1 }).lean();
 }
 
@@ -217,19 +211,7 @@ export async function getArticles(opts?: {
   limit?: number;
 }) {
   const conn = await tryConnectDB();
-  if (!conn) {
-    let items = demoArticles;
-    if (opts?.featured) items = items.filter((a) => a.featured);
-    if (opts?.q) {
-      const q = opts.q.toLowerCase();
-      items = items.filter(
-        (a) =>
-          a.title.toLowerCase().includes(q) ||
-          a.excerpt.toLowerCase().includes(q),
-      );
-    }
-    return items.slice(0, opts?.limit || 20);
-  }
+  if (!conn) return [];
 
   const filter: Record<string, unknown> = { status: "published" };
   if (opts?.featured) filter.featured = true;
@@ -243,7 +225,7 @@ export async function getArticles(opts?: {
 
 export async function getArticleBySlug(slug: string) {
   const conn = await tryConnectDB();
-  if (!conn) return demoArticles.find((a) => a.slug === slug) || null;
+  if (!conn) return null;
   return Article.findOne({ slug, status: "published" }).lean();
 }
 

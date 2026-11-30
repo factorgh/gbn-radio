@@ -5,6 +5,7 @@ import { auth, signOut } from "@/lib/auth";
 const nav = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/stream", label: "Stream" },
+  { href: "/admin/recordings", label: "Recordings" },
   { href: "/admin/programmes", label: "Programmes" },
   { href: "/admin/presenters", label: "Presenters" },
   { href: "/admin/articles", label: "Articles" },

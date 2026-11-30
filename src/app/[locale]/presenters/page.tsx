@@ -18,15 +18,15 @@ export default async function PresentersPage({
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <div className="mb-10 max-w-2xl">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+      <div className="mb-8 max-w-2xl sm:mb-10">
         <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl">
           {dict.presenters.title}
         </h1>
         <p className="mt-3 text-muted">{dict.presenters.subtitle}</p>
       </div>
       {presenters.length === 0 ? (
-        <p className="text-muted">{dict.presenters.empty}</p>
+        <div className="empty-state">{dict.presenters.empty}</div>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {presenters.map((presenter) => (

@@ -22,7 +22,7 @@ export default async function NewsPage({
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl">
@@ -41,7 +41,7 @@ export default async function NewsPage({
       </div>
 
       {articles.length === 0 ? (
-        <p className="text-muted">{dict.news.empty}</p>
+        <div className="empty-state">{dict.news.empty}</div>
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => (

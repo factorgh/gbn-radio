@@ -12,7 +12,7 @@ export default async function RequestPage({
   const dict = await getDictionary(locale);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-12">
       <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl">
         {dict.engage.title}
       </h1>

@@ -7,7 +7,9 @@
     "contact": "اتصل بنا",
     "request": "اطلب أغنية",
     "listenLive": "استمع مباشرة",
-    "admin": "الإدارة"
+    "admin": "الإدارة",
+    "recordings": "التسجيلات",
+    "install": "تثبيت"
   },
   "home": {
     "liveNow": "مباشر الآن",
@@ -24,7 +26,13 @@
       "interviews": "مقابلات ونقاشات",
       "news": "تحديثات إخبارية",
       "entertainment": "ترفيه ونمط حياة"
-    }
+    },
+    "offline": "خارج البث",
+    "pastBroadcasts": "البث السابق",
+    "emptySchedule": "لا برامج قادمة.",
+    "emptyPresenters": "سيظهر المذيعون هنا.",
+    "emptyNews": "لا أخبار بعد.",
+    "emptyHistory": "لا مقاطع حديثة."
   },
   "player": {
     "play": "تشغيل",
@@ -91,5 +99,16 @@
     "name": "GBN Radio",
     "fullName": "Grace Broadcasting Network",
     "tagline": "The Voice That Connects the World."
+  },
+  "recordings": {
+    "title": "البث السابق",
+    "subtitle": "استمع إلى البرامج المؤرشفة.",
+    "empty": "لا تسجيلات بعد.",
+    "duration": "المدة",
+    "recorded": "مسجّل"
+  },
+  "offline": {
+    "title": "غير متصل",
+    "body": "يحتاج راديو GBN لاتصال للبث المباشر."
   }
 }

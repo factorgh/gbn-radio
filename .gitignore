@@ -37,6 +37,10 @@ yarn-error.log*
 # local uploads fallback
 /public/uploads
 
+# server-side stream archives (keep dir via .gitkeep)
+/storage/recordings/*
+!/storage/recordings/.gitkeep
+
 # vercel
 .vercel
 

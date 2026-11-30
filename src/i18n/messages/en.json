@@ -9,20 +9,28 @@
     "programmes": "Programmes",
     "presenters": "Presenters",
     "news": "News",
+    "recordings": "Recordings",
     "contact": "Contact",
     "request": "Request a Song",
     "listenLive": "Listen Live",
-    "admin": "Admin"
+    "admin": "Admin",
+    "install": "Install app"
   },
   "home": {
     "liveNow": "LIVE NOW",
+    "offline": "OFF AIR",
     "onAir": "On Air",
     "nowPlaying": "Now Playing",
     "recentlyPlayed": "Recently Played",
     "upcoming": "Upcoming Programmes",
     "featuredPresenters": "Featured Presenters",
     "latestNews": "Latest News",
+    "pastBroadcasts": "Past Broadcasts",
     "fromGhana": "Broadcasting from Ghana to the World",
+    "emptySchedule": "No upcoming programmes yet.",
+    "emptyPresenters": "Presenters will appear here once published.",
+    "emptyNews": "No news published yet.",
+    "emptyHistory": "No recent tracks yet.",
     "pillars": {
       "gospel": "Gospel Music",
       "sermons": "Sermons & Teachings",
@@ -65,6 +73,13 @@
     "empty": "No articles published yet.",
     "readMore": "Read more"
   },
+  "recordings": {
+    "title": "Past Broadcasts",
+    "subtitle": "Listen back to archived live shows.",
+    "empty": "No recordings available yet.",
+    "duration": "Duration",
+    "recorded": "Recorded"
+  },
   "contact": {
     "title": "Contact",
     "subtitle": "Reach the GBN Radio team.",
@@ -91,5 +106,9 @@
   "footer": {
     "rights": "All rights reserved.",
     "from": "Broadcasting from Ghana to the World."
+  },
+  "offline": {
+    "title": "You're offline",
+    "body": "GBN Radio needs a connection for live streaming. Reconnect to listen."
   }
 }

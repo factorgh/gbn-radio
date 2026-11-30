@@ -7,7 +7,9 @@
     "contact": "Contacto",
     "request": "Pedir una canción",
     "listenLive": "Escuchar en vivo",
-    "admin": "Admin"
+    "admin": "Admin",
+    "recordings": "Grabaciones",
+    "install": "Instalar"
   },
   "home": {
     "liveNow": "EN VIVO",
@@ -24,7 +26,13 @@
       "interviews": "Entrevistas y debates",
       "news": "Noticias",
       "entertainment": "Entretenimiento y estilo de vida"
-    }
+    },
+    "offline": "FUERA DE AIRE",
+    "pastBroadcasts": "Emisiones anteriores",
+    "emptySchedule": "No hay programas próximos.",
+    "emptyPresenters": "Los presentadores aparecerán aquí.",
+    "emptyNews": "No hay noticias aún.",
+    "emptyHistory": "Sin pistas recientes."
   },
   "player": {
     "play": "Reproducir",
@@ -91,5 +99,16 @@
     "name": "GBN Radio",
     "fullName": "Grace Broadcasting Network",
     "tagline": "The Voice That Connects the World."
+  },
+  "recordings": {
+    "title": "Emisiones anteriores",
+    "subtitle": "Escucha programas archivados.",
+    "empty": "Aún no hay grabaciones.",
+    "duration": "Duración",
+    "recorded": "Grabado"
+  },
+  "offline": {
+    "title": "Sin conexión",
+    "body": "GBN Radio necesita conexión para el directo."
   }
 }

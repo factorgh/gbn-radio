@@ -16,6 +16,7 @@
   --ghana-gold: #fcd116;
   --ghana-green: #006b3f;
   --player-height: 5.5rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @theme inline {
@@ -97,5 +98,18 @@ body {
 }
 
 .page-shell {
-  padding-bottom: calc(var(--player-height) + 1.5rem);
+  padding-bottom: calc(var(--player-height) + var(--safe-bottom) + 1.5rem);
+}
+
+.player-bar {
+  padding-bottom: var(--safe-bottom);
+}
+
+.empty-state {
+  border: 1px dashed var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
 }

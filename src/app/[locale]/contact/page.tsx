@@ -15,7 +15,7 @@ export default async function ContactPage({
   const wa = station.whatsapp?.replace(/\D/g, "");
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2">
+    <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-2">
       <div>
         <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl">
           {dict.contact.title}

@@ -26,8 +26,8 @@ export default async function ProgrammesPage({
   const onAirSlug = onAir?.programme?.slug;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <div className="mb-10 max-w-2xl">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+      <div className="mb-8 max-w-2xl sm:mb-10">
         <h1 className="font-[family-name:var(--font-display)] text-4xl text-foreground sm:text-5xl">
           {dict.programmes.title}
         </h1>
@@ -38,7 +38,7 @@ export default async function ProgrammesPage({
       </div>
 
       {programmes.length === 0 ? (
-        <p className="text-muted">{dict.programmes.empty}</p>
+        <div className="empty-state">{dict.programmes.empty}</div>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {programmes.map((programme) => {

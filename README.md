@@ -7,6 +7,8 @@ Stack: **Next.js + TypeScript + MongoDB + Cloudflare R2 + Icecast**.
 ## Features
 
 - Public website with persistent live player (MP3/AAC HTTP streams)
+- Installable PWA (manifest + service worker; live audio is never cached)
+- Past Broadcasts — admin start/stop archives via ffmpeg on the VPS
 - Programmes, schedules (Africa/Accra), presenters, news
 - Listener engagement (song requests, dedications, messages, suggestions) with admin moderation
 - Admin dashboard with RBAC (Super Admin, Admin, Editor, Presenter, Content Manager)
@@ -38,7 +40,7 @@ Default seed admin (change immediately):
 - Email: `admin@gbnradio.com`
 - Password: `ChangeMeNow!123`
 
-The public site works with demo content even if MongoDB is offline. Admin writes and seeding require MongoDB.
+The public site shows empty states when MongoDB is offline or content has not been published yet. Admin writes and seeding require MongoDB.
 
 ## Logo samples
 
@@ -105,8 +107,21 @@ Presenter ──► BUTT/Mixxx/OBS ──► Icecast source mount
 |---------|---------|
 | `npm run dev` | Local development |
 | `npm run build` | Production build |
-| `npm run seed` | Seed admin + demo content |
+| `npm run seed` | Seed super admin + station settings |
+| `npm run cleanup:demo` | Remove known demo docs from Mongo |
 | `docker compose up` | Full stack |
+
+## Recordings (production)
+
+On the DigitalOcean droplet, `ffmpeg` captures the local Icecast mount while a Mixxx/source is online:
+
+1. Install once: `sudo apt-get install -y ffmpeg`
+2. Ensure `storage/recordings` exists (created by `deploy/deploy.sh`)
+3. Nginx serves `/recordings/*` from that folder (see `deploy/nginx.gbn.conf`)
+4. Admin → Recordings → Start / Stop
+5. Public archive: `/en/recordings`
+
+Recording only captures audio while a live source is connected.
 
 ## Security notes
 
