@@ -32,7 +32,13 @@
     "emptySchedule": "لا برامج قادمة.",
     "emptyPresenters": "سيظهر المذيعون هنا.",
     "emptyNews": "لا أخبار بعد.",
-    "emptyHistory": "لا مقاطع حديثة."
+    "emptyHistory": "لا مقاطع حديثة.",
+    "installAppTitle": "احصل على تطبيق GBN Radio",
+    "installAppSubtitle": "ثبّته على هاتفك للاستماع بنقرة واحدة — بدون متجر التطبيقات.",
+    "installAppCta": "تنزيل / تثبيت التطبيق",
+    "installAppHint": "أضف GBN Radio إلى الشاشة الرئيسية.",
+    "installAppIos": "على آيفون: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.",
+    "installAppDone": "التطبيق مثبت على هذا الجهاز"
   },
   "player": {
     "play": "تشغيل",

@@ -32,7 +32,13 @@
     "emptySchedule": "Aucun programme à venir.",
     "emptyPresenters": "Les animateurs apparaîtront ici.",
     "emptyNews": "Aucune actualité.",
-    "emptyHistory": "Aucun titre récent."
+    "emptyHistory": "Aucun titre récent.",
+    "installAppTitle": "Obtenez l'application GBN Radio",
+    "installAppSubtitle": "Installez-la sur votre téléphone pour écouter en un tap — sans App Store.",
+    "installAppCta": "Télécharger / Installer",
+    "installAppHint": "Ajoutez GBN Radio à votre écran d'accueil.",
+    "installAppIos": "Sur iPhone : touchez Partager, puis Sur l'écran d'accueil.",
+    "installAppDone": "Application installée sur cet appareil"
   },
   "player": {
     "play": "Lecture",

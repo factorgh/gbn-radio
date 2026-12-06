@@ -8,11 +8,12 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { localeLabels, type Locale } from "@/i18n/config";
 import { usePlayer } from "@/components/player/player-context";
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
+import {
+  initPwaInstallCapture,
+  promptPwaInstall,
+  subscribePwaInstall,
+  type BeforeInstallPromptEvent,
+} from "@/lib/pwa-install";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -44,12 +45,8 @@ export function SiteHeader({
   const { status, toggle, play } = usePlayer();
 
   useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setInstallEvent(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener("beforeinstallprompt", handler);
-    return () => window.removeEventListener("beforeinstallprompt", handler);
+    initPwaInstallCapture();
+    return subscribePwaInstall(setInstallEvent);
   }, []);
 
   const links = [
@@ -64,6 +61,11 @@ export function SiteHeader({
 
   const stripLocale = (path: string) =>
     path.replace(new RegExp(`^/${locale}`), "") || "/";
+
+  async function handleInstall() {
+    await promptPwaInstall();
+    setOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-xl">
@@ -108,10 +110,7 @@ export function SiteHeader({
           {installEvent ? (
             <button
               type="button"
-              onClick={async () => {
-                await installEvent.prompt();
-                setInstallEvent(null);
-              }}
+              onClick={handleInstall}
               className="hidden items-center gap-1 rounded-full border border-border px-2.5 py-1.5 text-xs text-muted hover:text-gold sm:inline-flex"
               aria-label={labels.install || "Install app"}
             >
@@ -176,11 +175,7 @@ export function SiteHeader({
             {installEvent ? (
               <button
                 type="button"
-                onClick={async () => {
-                  await installEvent.prompt();
-                  setInstallEvent(null);
-                  setOpen(false);
-                }}
+                onClick={handleInstall}
                 className="rounded-md px-3 py-3 text-left text-sm text-gold"
               >
                 {labels.install || "Install app"}

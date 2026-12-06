@@ -32,7 +32,13 @@
     "emptySchedule": "Hakuna vipindi vinavyokuja.",
     "emptyPresenters": "Watangazaji wataonekana hapa.",
     "emptyNews": "Hakuna habari bado.",
-    "emptyHistory": "Hakuna nyimbo za hivi karibuni."
+    "emptyHistory": "Hakuna nyimbo za hivi karibuni.",
+    "installAppTitle": "Pata programu ya GBN Radio",
+    "installAppSubtitle": "Sakinisha kwenye simu yako kusikiliza kwa mguso mmoja — bila App Store.",
+    "installAppCta": "Pakua / Sakinisha programu",
+    "installAppHint": "Ongeza GBN Radio kwenye skrini yako ya nyumbani.",
+    "installAppIos": "Kwenye iPhone: gusa Share, kisha Add to Home Screen.",
+    "installAppDone": "Programu imesakinishwa kwenye kifaa hiki"
   },
   "player": {
     "play": "Cheza",

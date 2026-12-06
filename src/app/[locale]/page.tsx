@@ -14,6 +14,7 @@ import {
 } from "@/lib/station";
 import { getReadyRecordings } from "@/lib/recordings";
 import { HeroPlayButton } from "@/components/home/hero-play-button";
+import { PwaInstallSection } from "@/components/home/pwa-install-section";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -141,6 +142,17 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      <PwaInstallSection
+        title={dict.home.installAppTitle}
+        subtitle={dict.home.installAppSubtitle}
+        labels={{
+          install: dict.home.installAppCta,
+          installHint: dict.home.installAppHint,
+          iosHint: dict.home.installAppIos,
+          installed: dict.home.installAppDone,
+        }}
+      />
 
       <section className="border-y border-border bg-surface/40">
         <div className="mx-auto flex max-w-7xl gap-4 overflow-x-auto px-4 py-5 sm:gap-6 sm:px-6 sm:py-6">

@@ -31,6 +31,12 @@
     "emptyPresenters": "Presenters will appear here once published.",
     "emptyNews": "No news published yet.",
     "emptyHistory": "No recent tracks yet.",
+    "installAppTitle": "Get the GBN Radio app",
+    "installAppSubtitle": "Install on your phone for one-tap live listening — no App Store needed.",
+    "installAppCta": "Download / Install app",
+    "installAppHint": "Add GBN Radio to your home screen in one tap.",
+    "installAppIos": "On iPhone: tap Share, then Add to Home Screen.",
+    "installAppDone": "App installed on this device",
     "pillars": {
       "gospel": "Gospel Music",
       "sermons": "Sermons & Teachings",
