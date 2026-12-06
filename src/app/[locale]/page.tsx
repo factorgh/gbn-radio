@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Music2, BookOpen, Users, Newspaper, Clapperboard } from "lucide-react";
+import { Music2, BookOpen, Users, Newspaper, Clapperboard, ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import {
@@ -54,17 +54,35 @@ export default async function HomePage({
     station.liveMeta?.title ||
     (nowPlaying as { title?: string })?.title ||
     "GBN Radio Live";
+  const liveArtist =
+    (nowPlaying as { artist?: string })?.artist || station.fullName;
+  const onAirHost =
+    (
+      onAir?.programme?.presenterIds as Array<{ name?: string }> | undefined
+    )?.[0]?.name || station.fullName;
 
   return (
     <div>
-      <section className="hero-glow relative overflow-hidden">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-20">
-          <div className="fade-in space-y-5 sm:space-y-6">
+      {/* Audio-first full-bleed hero — brand + listen CTA + atmosphere */}
+      <section className="hero-stage">
+        <div className="hero-stage__media">
+          <Image
+            src={station.logoUrl}
+            alt=""
+            fill
+            priority
+            className="object-cover"
+            sizes="100vw"
+          />
+        </div>
+        <div className="hero-stage__veil" aria-hidden />
+        <div className="hero-stage__content mx-auto max-w-7xl px-4 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:pb-20">
+          <div className="fade-in max-w-3xl space-y-6 sm:space-y-8">
             <div
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] ${
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${
                 isLive
-                  ? "border-gold/30 bg-gold/10 text-gold"
-                  : "border-border bg-surface text-muted"
+                  ? "border-gold/35 bg-black/35 text-gold backdrop-blur"
+                  : "border-border bg-black/40 text-muted backdrop-blur"
               }`}
             >
               <span
@@ -74,71 +92,60 @@ export default async function HomePage({
               />
               {isLive ? dict.home.liveNow : dict.home.offline}
               {isLive && typeof health.listeners === "number"
-                ? ` · ${health.listeners} listening`
+                ? ` · ${health.listeners}`
                 : ""}
             </div>
-            <p className="text-xs uppercase tracking-[0.25em] text-muted sm:text-sm">
-              {dict.home.fromGhana}
-            </p>
-            <h1 className="font-[family-name:var(--font-display)] text-4xl leading-none text-foreground sm:text-6xl lg:text-7xl">
-              <span className="text-gold">{station.stationName}</span>
-            </h1>
-            <p className="max-w-xl text-base italic text-muted sm:text-xl">
-              {station.tagline}
-            </p>
+
+            <div className="space-y-3">
+              <p className="text-xs uppercase tracking-[0.28em] text-muted sm:text-sm">
+                {dict.home.fromGhana}
+              </p>
+              <h1 className="font-[family-name:var(--font-display)] text-5xl leading-[0.92] text-gold sm:text-7xl lg:text-8xl">
+                {station.stationName}
+              </h1>
+              <p className="max-w-xl text-base text-foreground/85 sm:text-xl">
+                {station.tagline}
+              </p>
+            </div>
+
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <HeroPlayButton
-                playLabel={dict.player.play}
+                playLabel={dict.nav.listenLive}
                 pauseLabel={dict.player.pause}
+                size="lg"
               />
               <Link
                 href={`/${locale}/programmes`}
-                className="rounded-full border border-border px-5 py-3 text-sm text-foreground transition hover:border-gold/50 hover:text-gold"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/25 px-5 py-3.5 text-sm text-foreground backdrop-blur transition hover:border-gold/50 hover:text-gold sm:px-6 sm:py-4"
               >
                 {dict.nav.programmes}
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="rounded-2xl border border-border bg-surface/70 p-4 backdrop-blur">
-              <p className="text-xs uppercase tracking-wide text-muted">
-                {dict.home.onAir}
-              </p>
-              <p className="mt-1 text-base font-medium text-foreground sm:text-lg">
-                {onAir?.programme?.title || liveTitle}
-              </p>
-              <p className="text-sm text-muted">
-                {(
-                  onAir?.programme?.presenterIds as
-                    | Array<{ name?: string }>
-                    | undefined
-                )?.[0]?.name || station.fullName}
-              </p>
-            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="fade-in relative mx-auto w-full max-w-sm sm:max-w-md">
-            <div className="absolute -inset-6 rounded-full bg-gold/10 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-gold/30 bg-surface shadow-2xl sm:rounded-[2rem]">
-              <div className="relative aspect-square">
-                <Image
-                  src={station.logoUrl}
-                  alt={station.stationName}
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 420px"
-                />
-              </div>
-              <div className="space-y-1 border-t border-border p-4 sm:p-5">
-                <p className="text-xs uppercase tracking-wide text-gold">
-                  {dict.home.nowPlaying}
-                </p>
-                <p className="text-base font-semibold sm:text-lg">{liveTitle}</p>
-                <p className="text-sm text-muted">
-                  {(nowPlaying as { artist?: string })?.artist ||
-                    station.fullName}
-                </p>
-              </div>
-            </div>
+      {/* Now playing strip — radio sites keep this always visible under hero */}
+      <section className="now-playing-strip">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+              {dict.home.nowPlaying}
+            </p>
+            <p className="mt-1 truncate text-base font-medium text-foreground sm:text-lg">
+              {onAir?.programme?.title || liveTitle}
+            </p>
+            <p className="truncate text-sm text-muted">{onAirHost}</p>
+          </div>
+          <div className="hidden min-w-0 text-right sm:block">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-muted">
+              {dict.home.onAir}
+            </p>
+            <p className="mt-1 truncate text-sm text-foreground/90">
+              {liveTitle}
+            </p>
+            <p className="truncate text-xs text-muted">{liveArtist}</p>
           </div>
         </div>
       </section>
@@ -154,72 +161,80 @@ export default async function HomePage({
         }}
       />
 
-      <section className="border-y border-border bg-surface/40">
-        <div className="mx-auto flex max-w-7xl gap-4 overflow-x-auto px-4 py-5 sm:gap-6 sm:px-6 sm:py-6">
+      <section className="border-b border-border">
+        <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 py-6 sm:gap-10 sm:px-6 sm:py-8">
           {pillars.map(({ icon: Icon, label }) => (
             <div
               key={label}
-              className="flex min-w-[140px] flex-1 items-center gap-3 text-sm text-muted sm:min-w-[160px]"
+              className="flex min-w-[9.5rem] flex-1 items-center gap-3 text-sm text-muted"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/30 text-gold">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/25 text-gold">
                 <Icon className="h-4 w-4" />
               </span>
-              {label}
+              <span className="leading-snug">{label}</span>
             </div>
           ))}
         </div>
       </section>
 
       {(history.length > 0 || upcoming.length > 0) && (
-        <section className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-2">
-          {history.length > 0 ? (
-            <div>
-              <h2 className="mb-4 text-xl font-semibold text-foreground sm:text-2xl">
-                {dict.home.recentlyPlayed}
-              </h2>
-              <div className="space-y-3">
-                {history.slice(0, 6).map((track, i) => (
-                  <div
-                    key={`${track.title}-${i}`}
-                    className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3"
-                  >
-                    <div>
-                      <p className="text-sm font-medium">{track.title}</p>
-                      <p className="text-xs text-muted">{track.artist}</p>
-                    </div>
-                    <Music2 className="h-4 w-4 text-gold/70" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : null}
+        <section className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-16">
           {upcoming.length > 0 ? (
             <div>
-              <h2 className="mb-4 text-xl font-semibold text-foreground sm:text-2xl">
-                {dict.home.upcoming}
-              </h2>
-              <div className="space-y-3">
+              <div className="mb-5">
+                <div className="section-rule mb-3" />
+                <h2 className="font-[family-name:var(--font-display)] text-3xl text-foreground sm:text-4xl">
+                  {dict.home.upcoming}
+                </h2>
+              </div>
+              <div className="divide-y divide-border border-y border-border">
                 {upcoming.map((item) => (
                   <Link
                     key={`${item.programme.slug}-${item.dayOfWeek}-${item.startTime}`}
                     href={`/${locale}/programmes/${item.programme.slug}`}
-                    className="block rounded-xl border border-border bg-surface px-4 py-3 transition hover:border-gold/40"
+                    className="group flex items-center justify-between gap-4 py-4 transition hover:bg-surface/40"
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-medium">
-                          {item.programme.title}
-                        </p>
-                        <p className="text-xs text-muted">
-                          {DAY_NAMES[item.dayOfWeek]} · {item.startTime}–
-                          {item.endTime}
-                        </p>
-                      </div>
-                      <span className="text-xs text-gold">
-                        {item.programme.category}
-                      </span>
+                    <div className="min-w-0">
+                      <p className="text-xs uppercase tracking-[0.14em] text-gold">
+                        {DAY_NAMES[item.dayOfWeek]} · {item.startTime}–
+                        {item.endTime}
+                      </p>
+                      <p className="mt-1 truncate text-base font-medium group-hover:text-gold">
+                        {item.programme.title}
+                      </p>
                     </div>
+                    <span className="shrink-0 text-xs text-muted">
+                      {item.programme.category}
+                    </span>
                   </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {history.length > 0 ? (
+            <div>
+              <div className="mb-5">
+                <div className="section-rule mb-3" />
+                <h2 className="font-[family-name:var(--font-display)] text-3xl text-foreground sm:text-4xl">
+                  {dict.home.recentlyPlayed}
+                </h2>
+              </div>
+              <div className="space-y-1">
+                {history.slice(0, 6).map((track, i) => (
+                  <div
+                    key={`${track.title}-${i}`}
+                    className="flex items-center gap-4 border-b border-border/70 py-3 last:border-0"
+                  >
+                    <span className="w-6 shrink-0 text-xs tabular-nums text-gold/70">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium">{track.title}</p>
+                      <p className="truncate text-xs text-muted">{track.artist}</p>
+                    </div>
+                    <Music2 className="h-4 w-4 shrink-0 text-gold/50" />
+                  </div>
                 ))}
               </div>
             </div>
@@ -228,35 +243,43 @@ export default async function HomePage({
       )}
 
       {presenters.length > 0 ? (
-        <section className="border-t border-border bg-surface/30 py-10 sm:py-14">
+        <section className="border-t border-border bg-surface/25 py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="mb-6 flex items-end justify-between gap-4">
-              <h2 className="text-xl font-semibold sm:text-2xl">
-                {dict.home.featuredPresenters}
-              </h2>
-              <Link href={`/${locale}/presenters`} className="text-sm text-gold">
+            <div className="mb-8 flex items-end justify-between gap-4">
+              <div>
+                <div className="section-rule mb-3" />
+                <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+                  {dict.home.featuredPresenters}
+                </h2>
+              </div>
+              <Link
+                href={`/${locale}/presenters`}
+                className="inline-flex items-center gap-1 text-sm text-gold"
+              >
                 {dict.nav.presenters}
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {presenters.map((p) => (
                 <Link
                   key={p.slug}
                   href={`/${locale}/presenters/${p.slug}`}
-                  className="group overflow-hidden rounded-2xl border border-border bg-surface transition hover:border-gold/40"
+                  className="group relative overflow-hidden rounded-2xl"
                 >
-                  <div className="relative aspect-[4/5]">
+                  <div className="relative aspect-[3/4]">
                     <Image
                       src={p.photoUrl || station.logoUrl}
                       alt={p.name}
                       fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
+                      className="object-cover transition duration-700 group-hover:scale-105"
                       sizes="(max-width:768px) 50vw, 25vw"
                     />
-                  </div>
-                  <div className="p-3 sm:p-4">
-                    <p className="font-medium">{p.name}</p>
-                    <p className="text-xs text-muted">{p.roleTitle}</p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+                      <p className="font-medium text-foreground">{p.name}</p>
+                      <p className="text-xs text-gold/90">{p.roleTitle}</p>
+                    </div>
                   </div>
                 </Link>
               ))}
@@ -266,37 +289,44 @@ export default async function HomePage({
       ) : null}
 
       {articles.length > 0 ? (
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="text-xl font-semibold sm:text-2xl">
-              {dict.home.latestNews}
-            </h2>
-            <Link href={`/${locale}/news`} className="text-sm text-gold">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <div className="section-rule mb-3" />
+              <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+                {dict.home.latestNews}
+              </h2>
+            </div>
+            <Link
+              href={`/${locale}/news`}
+              className="inline-flex items-center gap-1 text-sm text-gold"
+            >
               {dict.nav.news}
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {articles.map((article) => (
               <Link
                 key={article.slug}
                 href={`/${locale}/news/${article.slug}`}
-                className="overflow-hidden rounded-2xl border border-border bg-surface transition hover:border-gold/40"
+                className="group block"
               >
-                <div className="relative aspect-[16/10]">
+                <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-2xl">
                   <Image
                     src={article.coverImageUrl || station.logoUrl}
                     alt={article.title}
                     fill
-                    className="object-cover"
+                    className="object-cover transition duration-700 group-hover:scale-105"
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
                 </div>
-                <div className="space-y-2 p-4">
-                  <h3 className="font-medium leading-snug">{article.title}</h3>
-                  <p className="line-clamp-2 text-sm text-muted">
-                    {article.excerpt}
-                  </p>
-                </div>
+                <h3 className="text-lg font-medium leading-snug group-hover:text-gold">
+                  {article.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 text-sm text-muted">
+                  {article.excerpt}
+                </p>
               </Link>
             ))}
           </div>
@@ -304,25 +334,32 @@ export default async function HomePage({
       ) : null}
 
       {recordings.length > 0 ? (
-        <section className="border-t border-border bg-surface/20 py-10 sm:py-14">
+        <section className="border-t border-border bg-surface/20 py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="mb-6 flex items-end justify-between gap-4">
-              <h2 className="text-xl font-semibold sm:text-2xl">
-                {dict.home.pastBroadcasts}
-              </h2>
-              <Link href={`/${locale}/recordings`} className="text-sm text-gold">
+            <div className="mb-8 flex items-end justify-between gap-4">
+              <div>
+                <div className="section-rule mb-3" />
+                <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+                  {dict.home.pastBroadcasts}
+                </h2>
+              </div>
+              <Link
+                href={`/${locale}/recordings`}
+                className="inline-flex items-center gap-1 text-sm text-gold"
+              >
                 {dict.nav.recordings}
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-3 md:grid-cols-3">
               {recordings.map((rec) => (
                 <Link
                   key={String(rec._id)}
                   href={`/${locale}/recordings`}
-                  className="rounded-2xl border border-border bg-surface p-4 transition hover:border-gold/40"
+                  className="rounded-2xl border border-border/80 bg-background/40 px-5 py-5 transition hover:border-gold/40"
                 >
                   <p className="font-medium">{rec.title}</p>
-                  <p className="mt-1 text-xs text-muted">
+                  <p className="mt-2 text-xs text-muted">
                     {rec.startedAt
                       ? new Date(rec.startedAt).toLocaleString()
                       : ""}
