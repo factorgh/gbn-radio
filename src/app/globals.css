@@ -173,3 +173,55 @@ body {
   color: var(--muted);
   font-size: 0.875rem;
 }
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.rank-num {
+  font-family: var(--font-display), serif;
+  font-size: clamp(4.5rem, 12vw, 7.5rem);
+  line-height: 0.8;
+  font-weight: 600;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--gold) 55%, transparent);
+  user-select: none;
+  pointer-events: none;
+}
+
+.pill-rail {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-block: 0.25rem;
+  scrollbar-width: none;
+}
+
+.pill-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.browse-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 80%, black);
+  padding: 0.55rem 0.95rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.browse-pill:hover {
+  border-color: color-mix(in oklab, var(--gold) 45%, var(--border));
+  color: var(--gold);
+  background: color-mix(in oklab, var(--gold) 8%, var(--surface));
+}

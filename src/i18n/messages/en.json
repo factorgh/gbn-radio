@@ -37,6 +37,10 @@
     "installAppHint": "Add GBN Radio to your home screen in one tap.",
     "installAppIos": "On iPhone: tap Share, then Add to Home Screen.",
     "installAppDone": "App installed on this device",
+    "browse": "Browse",
+    "topShows": "Top Shows",
+    "listenHint": "Tap Listen Live to join the broadcast from anywhere in the world.",
+    "exploreMore": "Explore",
     "pillars": {
       "gospel": "Gospel Music",
       "sermons": "Sermons & Teachings",

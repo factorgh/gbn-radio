@@ -38,7 +38,11 @@
     "installAppCta": "تنزيل / تثبيت التطبيق",
     "installAppHint": "أضف GBN Radio إلى الشاشة الرئيسية.",
     "installAppIos": "على آيفون: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.",
-    "installAppDone": "التطبيق مثبت على هذا الجهاز"
+    "installAppDone": "التطبيق مثبت على هذا الجهاز",
+    "browse": "تصفح",
+    "topShows": "أبرز البرامج",
+    "listenHint": "اضغط استمع مباشرة للانضمام إلى البث.",
+    "exploreMore": "استكشف"
   },
   "player": {
     "play": "تشغيل",

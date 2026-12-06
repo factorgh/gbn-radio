@@ -38,7 +38,11 @@
     "installAppCta": "Pakua / Sakinisha programu",
     "installAppHint": "Ongeza GBN Radio kwenye skrini yako ya nyumbani.",
     "installAppIos": "Kwenye iPhone: gusa Share, kisha Add to Home Screen.",
-    "installAppDone": "Programu imesakinishwa kwenye kifaa hiki"
+    "installAppDone": "Programu imesakinishwa kwenye kifaa hiki",
+    "browse": "Vinjari",
+    "topShows": "Vipindi maarufu",
+    "listenHint": "Gusa Sikiliza Moja kwa Moja kujiunga na matangazo.",
+    "exploreMore": "Gundua"
   },
   "player": {
     "play": "Cheza",

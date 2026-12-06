@@ -38,7 +38,11 @@
     "installAppCta": "Descarregar / Instalar app",
     "installAppHint": "Adicione a GBN Radio ao ecrã inicial.",
     "installAppIos": "No iPhone: toque em Partilhar e depois Adicionar ao ecrã de início.",
-    "installAppDone": "App instalada neste dispositivo"
+    "installAppDone": "App instalada neste dispositivo",
+    "browse": "Explorar",
+    "topShows": "Programas em destaque",
+    "listenHint": "Toque em Ouvir ao vivo para entrar na transmissão.",
+    "exploreMore": "Explorar"
   },
   "player": {
     "play": "Reproduzir",
