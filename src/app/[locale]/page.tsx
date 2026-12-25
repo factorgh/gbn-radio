@@ -27,6 +27,9 @@ import { getReadyRecordings } from "@/lib/recordings";
 import { HeroPlayButton } from "@/components/home/hero-play-button";
 import { PwaInstallSection } from "@/components/home/pwa-install-section";
 import { RailCarousel } from "@/components/home/rail-carousel";
+import { UpcomingSchedule } from "@/components/home/upcoming-schedule";
+import { EngagementBand } from "@/components/home/engagement-band";
+import { EqBars } from "@/components/home/eq-bars";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -51,7 +54,7 @@ export default async function HomePage({
   ] = await Promise.all([
     getNowPlaying(),
     getOnAirProgramme(station.timezone),
-    getUpcomingProgrammes(6, station.timezone),
+    getUpcomingProgrammes(8, station.timezone),
     getFeaturedPresenters(8),
     getArticles({ limit: 4 }),
     getProgrammes(),
@@ -108,6 +111,7 @@ export default async function HomePage({
     (
       onAir?.programme?.presenterIds as Array<{ name?: string }> | undefined
     )?.[0]?.name || station.fullName;
+  const nextUp = upcoming[0];
 
   return (
     <div>
@@ -126,22 +130,25 @@ export default async function HomePage({
         <div className="hero-stage__veil" aria-hidden />
         <div className="hero-stage__content mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 sm:pb-14 sm:pt-24 lg:pb-16">
           <div className="fade-in max-w-3xl space-y-5 sm:space-y-7">
-            <div
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${
-                isLive
-                  ? "border-gold/35 bg-black/35 text-gold backdrop-blur"
-                  : "border-border bg-black/40 text-muted backdrop-blur"
-              }`}
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  isLive ? "live-pulse bg-danger" : "bg-muted"
+            <div className="flex flex-wrap items-center gap-3">
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${
+                  isLive
+                    ? "border-gold/35 bg-black/35 text-gold backdrop-blur"
+                    : "border-border bg-black/40 text-muted backdrop-blur"
                 }`}
-              />
-              {isLive ? dict.home.liveNow : dict.home.offline}
-              {isLive && typeof health.listeners === "number"
-                ? ` · ${health.listeners}`
-                : ""}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    isLive ? "live-pulse bg-danger" : "bg-muted"
+                  }`}
+                />
+                {isLive ? dict.home.liveNow : dict.home.offline}
+                {isLive && typeof health.listeners === "number"
+                  ? ` · ${health.listeners}`
+                  : ""}
+              </div>
+              {isLive ? <EqBars /> : null}
             </div>
 
             <div className="space-y-3">
@@ -171,6 +178,24 @@ export default async function HomePage({
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+
+            {nextUp ? (
+              <Link
+                href={`/${locale}/programmes/${nextUp.programme.slug}`}
+                className="hero-up-next fade-in-delay"
+              >
+                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+                  {dict.home.upNext}
+                </span>
+                <span className="min-w-0 truncate text-sm text-foreground/90">
+                  {nextUp.programme.title}
+                  <span className="text-muted">
+                    {" "}
+                    · {DAY_NAMES[nextUp.dayOfWeek]} {nextUp.startTime}
+                  </span>
+                </span>
+              </Link>
+            ) : null}
           </div>
         </div>
       </section>
@@ -199,6 +224,9 @@ export default async function HomePage({
               {liveTitle !== (onAir?.programme?.title || "")
                 ? ` · ${liveArtist}`
                 : ""}
+              {nextUp
+                ? ` · ${dict.home.upNext}: ${nextUp.programme.title}`
+                : ""}
             </p>
           </div>
           <HeroPlayButton
@@ -207,6 +235,17 @@ export default async function HomePage({
           />
         </div>
       </section>
+
+      <UpcomingSchedule
+        locale={locale}
+        items={upcoming}
+        logoUrl={station.logoUrl}
+        title={dict.home.upcoming}
+        subtitle={dict.home.upcomingSubtitle}
+        emptyLabel={dict.home.emptySchedule}
+        viewAllLabel={dict.home.viewSchedule}
+        upNextLabel={dict.home.upNext}
+      />
 
       {/* TuneIn-style browse pills */}
       <section className="border-b border-border">
@@ -227,6 +266,15 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      <EngagementBand
+        locale={locale}
+        title={dict.home.joinTitle}
+        subtitle={dict.home.joinSubtitle}
+        requestLabel={dict.nav.request}
+        scheduleLabel={dict.home.viewSchedule}
+        presentersLabel={dict.nav.presenters}
+      />
 
       <PwaInstallSection
         title={dict.home.installAppTitle}
@@ -295,71 +343,33 @@ export default async function HomePage({
         </section>
       ) : null}
 
-      {/* Upcoming + recently played */}
-      {(history.length > 0 || upcoming.length > 0) && (
-        <section className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-16">
-          {upcoming.length > 0 ? (
-            <div>
-              <div className="mb-5">
-                <div className="section-rule mb-3" />
-                <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
-                  {dict.home.upcoming}
-                </h2>
+      {history.length > 0 ? (
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="mb-5">
+            <div className="section-rule mb-3" />
+            <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+              {dict.home.recentlyPlayed}
+            </h2>
+          </div>
+          <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+            {history.slice(0, 6).map((track, i) => (
+              <div
+                key={`${track.title}-${i}`}
+                className="flex items-center gap-4 border-b border-border/70 py-3 last:border-0 sm:rounded-xl sm:border sm:border-border sm:bg-surface/40 sm:px-4 sm:py-3.5"
+              >
+                <span className="w-6 shrink-0 text-xs tabular-nums text-gold/70">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{track.title}</p>
+                  <p className="truncate text-xs text-muted">{track.artist}</p>
+                </div>
+                <Music2 className="h-4 w-4 shrink-0 text-gold/50" />
               </div>
-              <div className="divide-y divide-border border-y border-border">
-                {upcoming.map((item) => (
-                  <Link
-                    key={`${item.programme.slug}-${item.dayOfWeek}-${item.startTime}`}
-                    href={`/${locale}/programmes/${item.programme.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4 transition hover:bg-surface/40"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-xs uppercase tracking-[0.14em] text-gold">
-                        {DAY_NAMES[item.dayOfWeek]} · {item.startTime}–
-                        {item.endTime}
-                      </p>
-                      <p className="mt-1 truncate text-base font-medium group-hover:text-gold">
-                        {item.programme.title}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-xs text-muted">
-                      {item.programme.category}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {history.length > 0 ? (
-            <div>
-              <div className="mb-5">
-                <div className="section-rule mb-3" />
-                <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
-                  {dict.home.recentlyPlayed}
-                </h2>
-              </div>
-              <div className="space-y-1">
-                {history.slice(0, 6).map((track, i) => (
-                  <div
-                    key={`${track.title}-${i}`}
-                    className="flex items-center gap-4 border-b border-border/70 py-3 last:border-0"
-                  >
-                    <span className="w-6 shrink-0 text-xs tabular-nums text-gold/70">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{track.title}</p>
-                      <p className="truncate text-xs text-muted">{track.artist}</p>
-                    </div>
-                    <Music2 className="h-4 w-4 shrink-0 text-gold/50" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : null}
+            ))}
+          </div>
         </section>
-      )}
+      ) : null}
 
       {/* Presenters carousel */}
       {presenters.length > 0 ? (

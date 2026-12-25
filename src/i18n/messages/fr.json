@@ -16,7 +16,7 @@
     "onAir": "À l'antenne",
     "nowPlaying": "En ce moment",
     "recentlyPlayed": "Récemment diffusé",
-    "upcoming": "Prochains programmes",
+    "upcoming": "À venir",
     "featuredPresenters": "Animateurs en vedette",
     "latestNews": "Dernières actualités",
     "fromGhana": "Diffusion depuis le Ghana vers le monde",
@@ -29,7 +29,7 @@
     },
     "offline": "HORS ANTENNE",
     "pastBroadcasts": "Émissions passées",
-    "emptySchedule": "Aucun programme à venir.",
+    "emptySchedule": "La grille arrive bientôt. Revenez plus tard ou parcourez les programmes.",
     "emptyPresenters": "Les animateurs apparaîtront ici.",
     "emptyNews": "Aucune actualité.",
     "emptyHistory": "Aucun titre récent.",
@@ -42,7 +42,12 @@
     "browse": "Parcourir",
     "topShows": "Émissions populaires",
     "listenHint": "Touchez Écouter en direct pour rejoindre la diffusion.",
-    "exploreMore": "Explorer"
+    "exploreMore": "Explorer",
+    "upcomingSubtitle": "Découvrez la suite du programme — planifiez votre écoute.",
+    "upNext": "Ensuite",
+    "joinTitle": "Faites partie de la diffusion",
+    "joinSubtitle": "Demandez une chanson, consultez la grille, ou rencontrez les animateurs.",
+    "viewSchedule": "Grille complète"
   },
   "player": {
     "play": "Lecture",

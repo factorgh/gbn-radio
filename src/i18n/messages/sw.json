@@ -16,7 +16,7 @@
     "onAir": "Hewani",
     "nowPlaying": "Inacheza Sasa",
     "recentlyPlayed": "Iliyochezwa Hivi Karibuni",
-    "upcoming": "Vipindi Vinavyokuja",
+    "upcoming": "Zinazokuja",
     "featuredPresenters": "Watangazaji Maarufu",
     "latestNews": "Habari za Hivi Karibuni",
     "fromGhana": "Tunatangaza kutoka Ghana kwenda duniani",
@@ -29,7 +29,7 @@
     },
     "offline": "HAIPO HEWANI",
     "pastBroadcasts": "Matangazo yaliyopita",
-    "emptySchedule": "Hakuna vipindi vinavyokuja.",
+    "emptySchedule": "Jedwali la wiki linatayarishwa. Rudi baadaye au vinjari vipindi.",
     "emptyPresenters": "Watangazaji wataonekana hapa.",
     "emptyNews": "Hakuna habari bado.",
     "emptyHistory": "Hakuna nyimbo za hivi karibuni.",
@@ -42,7 +42,12 @@
     "browse": "Vinjari",
     "topShows": "Vipindi maarufu",
     "listenHint": "Gusa Sikiliza Moja kwa Moja kujiunga na matangazo.",
-    "exploreMore": "Gundua"
+    "exploreMore": "Gundua",
+    "upcomingSubtitle": "Jua kinachofuata hewani — panga kusikiliza na usikose kipindi.",
+    "upNext": "Kinachofuata",
+    "joinTitle": "Kuwa sehemu ya matangazo",
+    "joinSubtitle": "Omba wimbo, angalia ratiba, au kutana na watangazaji.",
+    "viewSchedule": "Ratiba kamili"
   },
   "player": {
     "play": "Cheza",

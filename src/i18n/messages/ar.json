@@ -16,7 +16,7 @@
     "onAir": "على الهواء",
     "nowPlaying": "يُبث الآن",
     "recentlyPlayed": "تم تشغيله مؤخراً",
-    "upcoming": "البرامج القادمة",
+    "upcoming": "القادم",
     "featuredPresenters": "مذيعون مميزون",
     "latestNews": "أحدث الأخبار",
     "fromGhana": "نبث من غانا إلى العالم",
@@ -29,7 +29,7 @@
     },
     "offline": "خارج البث",
     "pastBroadcasts": "البث السابق",
-    "emptySchedule": "لا برامج قادمة.",
+    "emptySchedule": "الجدول الأسبوعي قيد الإعداد. عد لاحقًا أو تصفح البرامج.",
     "emptyPresenters": "سيظهر المذيعون هنا.",
     "emptyNews": "لا أخبار بعد.",
     "emptyHistory": "لا مقاطع حديثة.",
@@ -42,7 +42,12 @@
     "browse": "تصفح",
     "topShows": "أبرز البرامج",
     "listenHint": "اضغط استمع مباشرة للانضمام إلى البث.",
-    "exploreMore": "استكشف"
+    "exploreMore": "استكشف",
+    "upcomingSubtitle": "اعرف ما سيُبث لاحقًا وخطط لاستماعك.",
+    "upNext": "التالي",
+    "joinTitle": "كن جزءًا من البث",
+    "joinSubtitle": "اطلب أغنية أو استعرض الجدول أو تعرّف على المذيعين.",
+    "viewSchedule": "الجدول الكامل"
   },
   "player": {
     "play": "تشغيل",

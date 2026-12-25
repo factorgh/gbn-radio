@@ -16,7 +16,7 @@
     "onAir": "No ar",
     "nowPlaying": "Tocando agora",
     "recentlyPlayed": "Tocadas recentemente",
-    "upcoming": "Próximos programas",
+    "upcoming": "A seguir",
     "featuredPresenters": "Apresentadores em destaque",
     "latestNews": "Últimas notícias",
     "fromGhana": "Transmitindo de Gana para o mundo",
@@ -29,7 +29,7 @@
     },
     "offline": "FORA DO AR",
     "pastBroadcasts": "Transmissões anteriores",
-    "emptySchedule": "Nenhum programa em breve.",
+    "emptySchedule": "A grelha semanal está a ser preparada. Volte em breve ou explore os programas.",
     "emptyPresenters": "Apresentadores aparecerão aqui.",
     "emptyNews": "Nenhuma notícia ainda.",
     "emptyHistory": "Sem faixas recentes.",
@@ -42,7 +42,12 @@
     "browse": "Explorar",
     "topShows": "Programas em destaque",
     "listenHint": "Toque em Ouvir ao vivo para entrar na transmissão.",
-    "exploreMore": "Explorar"
+    "exploreMore": "Explorar",
+    "upcomingSubtitle": "Saiba o que vem a seguir no ar e não perca nenhum programa.",
+    "upNext": "A seguir",
+    "joinTitle": "Faça parte da emissão",
+    "joinSubtitle": "Peça uma música, veja a grelha ou conheça os apresentadores.",
+    "viewSchedule": "Grelha completa"
   },
   "player": {
     "play": "Reproduzir",

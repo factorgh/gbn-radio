@@ -23,6 +23,7 @@ const programmeSlugs = [
   "morning-glory",
   "word-for-the-world",
   "open-conversations",
+  "evening-praise",
 ];
 const articleSlugs = ["welcome-to-gbn-radio", "how-to-listen-worldwide"];
 

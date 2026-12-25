@@ -16,7 +16,7 @@
     "onAir": "Al aire",
     "nowPlaying": "Sonando ahora",
     "recentlyPlayed": "Recién escuchado",
-    "upcoming": "Próximos programas",
+    "upcoming": "Próximamente",
     "featuredPresenters": "Presentadores destacados",
     "latestNews": "Últimas noticias",
     "fromGhana": "Transmitiendo desde Ghana al mundo",
@@ -29,7 +29,7 @@
     },
     "offline": "FUERA DE AIRE",
     "pastBroadcasts": "Emisiones anteriores",
-    "emptySchedule": "No hay programas próximos.",
+    "emptySchedule": "La programación semanal se está preparando. Vuelve pronto o explora programas.",
     "emptyPresenters": "Los presentadores aparecerán aquí.",
     "emptyNews": "No hay noticias aún.",
     "emptyHistory": "Sin pistas recientes.",
@@ -42,7 +42,12 @@
     "browse": "Explorar",
     "topShows": "Programas destacados",
     "listenHint": "Toca Escuchar en vivo para unirte a la transmisión.",
-    "exploreMore": "Explorar"
+    "exploreMore": "Explorar",
+    "upcomingSubtitle": "Entérate de lo que sigue al aire y no te pierdas ningún programa.",
+    "upNext": "A continuación",
+    "joinTitle": "Sé parte de la emisión",
+    "joinSubtitle": "Pide una canción, mira la programación o conoce a los presentadores.",
+    "viewSchedule": "Programación completa"
   },
   "player": {
     "play": "Reproducir",

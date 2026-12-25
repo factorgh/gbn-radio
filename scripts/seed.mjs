@@ -89,7 +89,75 @@ await NowPlaying.findOneAndUpdate(
   { upsert: true },
 );
 
-console.log("Seed complete (admin + station only — no demo content)");
+const programmeSchema = new mongoose.Schema({}, { strict: false, timestamps: true });
+const Programme =
+  mongoose.models.Programme || mongoose.model("Programme", programmeSchema);
+
+const demoProgrammes = [
+  {
+    title: "Morning Glory",
+    slug: "morning-glory",
+    description: "Start the day with worship, prayer, and uplifting conversation.",
+    category: "Gospel Music",
+    featured: true,
+    isActive: true,
+    schedule: [
+      { dayOfWeek: 1, startTime: "06:00", endTime: "09:00", isRecurring: true },
+      { dayOfWeek: 2, startTime: "06:00", endTime: "09:00", isRecurring: true },
+      { dayOfWeek: 3, startTime: "06:00", endTime: "09:00", isRecurring: true },
+      { dayOfWeek: 4, startTime: "06:00", endTime: "09:00", isRecurring: true },
+      { dayOfWeek: 5, startTime: "06:00", endTime: "09:00", isRecurring: true },
+    ],
+  },
+  {
+    title: "Word for the World",
+    slug: "word-for-the-world",
+    description: "Teaching and scripture reflections for everyday life.",
+    category: "Sermons & Teachings",
+    featured: true,
+    isActive: true,
+    schedule: [
+      { dayOfWeek: 0, startTime: "10:00", endTime: "12:00", isRecurring: true },
+      { dayOfWeek: 3, startTime: "19:00", endTime: "21:00", isRecurring: true },
+    ],
+  },
+  {
+    title: "Open Conversations",
+    slug: "open-conversations",
+    description: "Interviews, community stories, and live listener call-ins.",
+    category: "Interviews & Discussions",
+    featured: true,
+    isActive: true,
+    schedule: [
+      { dayOfWeek: 2, startTime: "14:00", endTime: "16:00", isRecurring: true },
+      { dayOfWeek: 5, startTime: "20:00", endTime: "22:00", isRecurring: true },
+      { dayOfWeek: 6, startTime: "15:00", endTime: "17:00", isRecurring: true },
+    ],
+  },
+  {
+    title: "Evening Praise",
+    slug: "evening-praise",
+    description: "Wind down with praise, dedications, and soft gospel hits.",
+    category: "Gospel Music",
+    featured: true,
+    isActive: true,
+    schedule: [
+      { dayOfWeek: 0, startTime: "18:00", endTime: "20:00", isRecurring: true },
+      { dayOfWeek: 1, startTime: "20:00", endTime: "22:00", isRecurring: true },
+      { dayOfWeek: 4, startTime: "20:00", endTime: "22:00", isRecurring: true },
+      { dayOfWeek: 6, startTime: "19:00", endTime: "21:00", isRecurring: true },
+    ],
+  },
+];
+
+for (const show of demoProgrammes) {
+  await Programme.findOneAndUpdate({ slug: show.slug }, show, {
+    upsert: true,
+    new: true,
+  });
+}
+
+console.log("Seed complete (admin + station + sample schedule)");
 console.log(`Admin login: ${email}`);
 console.log(`Admin password: ${password}`);
 await mongoose.disconnect();
